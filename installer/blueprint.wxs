@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The screen saver's Windows installer (WiX Toolset v5). Built by
+  tools/build-installer.ps1, which passes Version, Manufacturer, Screensaver
+  and License.
+
+  It installs into System32, which is where Windows looks for the screen
+  savers it lists. It does not change which one is chosen.
+
+  UpgradeCode must never change: it is how Windows recognises a newer version
+  as an upgrade of an installed one.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="BlueprintScreenSaver"
+           Manufacturer="$(var.Manufacturer)"
+           Version="$(var.Version)"
+           UpgradeCode="880DBD4D-6573-4E7D-8124-BA9CD2485B89"
+           Scope="perMachine"
+           Compressed="yes">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of BlueprintScreenSaver is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <ui:WixUI Id="WixUI_Minimal" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.License)" />
+
+    <StandardDirectory Id="System64Folder">
+      <Component Id="ScreenSaver" Guid="1340C8EC-8533-4C13-81BC-E58B9285367B">
+        <File Id="ScreenSaverFile" Source="$(var.Screensaver)" Name="BlueprintScreenSaver.scr"
+              KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="BlueprintScreenSaver">
+      <ComponentRef Id="ScreenSaver" />
+    </Feature>
+  </Package>
+</Wix>
